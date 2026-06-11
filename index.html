@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="pt-br">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cafélab • Caso 1 — Passo a Passo (A x B)</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<nav class="navbar navbar-expand-lg shadow-sm sticky-top">
+  <div class="container">
+    <a class="navbar-brand fw-bold text-white" href="#">☕ Cafélab • Caso 1 (A x B)</a>
+    <div class="ms-auto d-flex gap-2">
+      <button class="btn btn-sm btn-accent" id="btnRecalcular">🔄 Recalcular</button>
+      <button class="btn btn-sm btn-outline-light" id="btnCSV">📄 CSV</button>
+    </div>
+  </div>
+</nav>
+
+<header class="hero text-white py-5">
+  <div class="container">
+    <h1 class="display-6 fw-900">Promoção “Dose Dupla” — <span class="text-accent">quanto pedir, quando pedir e de quem comprar?</span> 📦🧮</h1>
+    <p class="lead mb-0 opacity-90">SKU crítico: <b>CAP‑7</b>. Fornecedor <b>A</b> é rápido e estável, mas mais caro. <b>B</b> é mais barato, porém com prazo e variação maiores. A meta: <b>disponibilidade com menor custo total</b>.</p>
+  </div>
+</header>
+
+<main class="py-5">
+  <div class="container">
+    <!-- Dados -->
+    <section class="section mb-4">
+      <h2 class="section-title">📋 Dados do problema</h2>
+      <div class="table-responsive shadow-xl rounded-3">
+        <table class="table table-striped align-middle mb-0">
+          <thead class="table-primary">
+            <tr><th>Item</th><th>Valor</th></tr>
+          </thead>
+          <tbody id="tDados">
+            <!-- preenchido via JS -->
+          </tbody>
+        </table>
+      </div>
+      <div class="alert alert-secondary mt-3 small">
+        <b>ℹ️ O que é “desvio do consumo”?</b> É o “vai‑e‑vem” diário ao redor da média (400/dia). Para A: <b>120</b> ⇒ dias típicos entre <b>280 e 520</b>. Para B: <b>180</b> ⇒ dias típicos entre <b>220 e 580</b>. Quanto maior, <b>maior o colchão</b> e <b>mais cedo</b> você precisa pedir.
+      </div>
+    </section>
+
+    <!-- Passos -->
+    <section class="section">
+      <h2 class="section-title">🧭 Resolução passo a passo</h2>
+
+      <div id="steps" class="row g-4">
+        <!-- Cards gerados por JS -->
+      </div>
+
+      <div class="card border-0 shadow-xl mt-4">
+        <div class="card-body">
+          <h5 class="card-title">📌 Conclusão e salvaguardas</h5>
+          <p class="mb-2">➡️ <b id="supplierWin">Fornecedor B</b> tem menor custo total anual. Ainda assim, exige <b>estoque de segurança</b> e <b>ponto de pedido</b> maiores.</p>
+          <ul class="mb-0">
+            <li>🛡️ <b>Dupla origem</b>: manter ~20% com A para contingência.</li>
+            <li>⏱️ <b>Projeto de prazo</b>: reduzir L de 10 → 8 dias com SLA e reposição ≤ 5 dias para não conformidades.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="card border-0 shadow-xl mt-4">
+        <div class="card-body">
+          <h5 class="card-title">📝 Pedido de compra — campos essenciais</h5>
+          <div class="row gx-3 gy-2">
+            <div class="col-md-3"><div class="form-control-plaintext">📦 SKU/Item: <b>CAP‑7</b></div></div>
+            <div class="col-md-3"><div class="form-control-plaintext">📥 Quantidade padrão: <b id="qtyPadrao">~10.000 un</b></div></div>
+            <div class="col-md-3"><div class="form-control-plaintext">🔔 Ponto de pedido: <b id="ppB">4.939 un</b></div></div>
+            <div class="col-md-3"><div class="form-control-plaintext">🤝 Fornecedor: <b>B</b></div></div>
+            <div class="col-md-3"><div class="form-control-plaintext">💵 Preço unit.: <b>R$ 2,75</b></div></div>
+            <div class="col-md-3"><div class="form-control-plaintext">⏱️ Prazo: <b>10 dias (meta 8)</b></div></div>
+            <div class="col-md-6"><div class="form-control-plaintext">✅ Qualidade/Devolução: <b>recolher e repor ≤ 5 dias</b>; penalidades por atraso.</div></div>
+          </div>
+        </div>
+      </div>
+
+    </section>
+  </div>
+</main>
+
+<footer class="py-4 border-top">
+  <div class="container small d-flex justify-content-between">
+    <div>Cafélab • Caso 1 — v1.0</div>
+    <div class="opacity-75">Paleta: #0B5FA5 • #083D73 • #FFD200</div>
+  </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
